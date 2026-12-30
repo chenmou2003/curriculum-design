@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Content-Security-Policy" content="frame-src 'none'; object-src 'none'; base-uri 'none'">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<meta name="theme-color" content="#e02e24" />
+<title>禾集商家版</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e02e24'/%3E%3Cpath d='M32 50V18M32 31c-7 0-12-5-12-12 7 0 12 5 12 12zm0 0c7 0 12-5 12-12-7 0-12 5-12 12zm0 11c-7 0-12-5-12-12 7 0 12 5 12 12zm0 0c7 0 12-5 12-12-7 0-12 5-12 12z' fill='none' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<style>
+  :root{ --red:#e02e24; --orange:#ff6a00; --gold:#ffcf3d; --bg:#f4f4f4; --ink:#222; --sub:#888; --green:#16a34a; --navy:#3f5487; }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{background:#ddd;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+  .phone{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,.15)}
+  .page{display:none;padding-bottom:74px;min-height:100vh}
+  .page.on{display:block}
+
+  /* ===== 顶栏 ===== */
+  .m-head{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,#e02e24,#f0452f);color:#fff;padding:14px 16px 16px}
+  .m-head .r1{display:flex;align-items:center;gap:10px}
+  .m-head .shop{font-size:18px;font-weight:900}
+  .m-head .lvl{font-size:10px;background:var(--gold);color:#7a2b00;border-radius:3px;padding:1px 6px;font-weight:800}
+  .m-head .r1 .bell{margin-left:auto;font-size:20px;position:relative;display:inline-flex;align-items:center}
+  .m-head .r1 .bell svg{width:20px;height:20px}
+  .m-head .r1 .bell i{position:absolute;top:-3px;right:-5px;background:var(--gold);color:var(--red);font-size:9px;font-style:normal;border-radius:8px;padding:0 4px;font-weight:700}
+  .m-head .r2{font-size:11px;opacity:.85;margin-top:5px}
+
+  /* ===== 经营看板 ===== */
+  .kpi{margin:-8px 12px 10px;background:#fff;border-radius:14px;padding:14px;box-shadow:0 6px 16px rgba(224,46,36,.10);position:relative;z-index:2}
+  .kpi .kh{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800}
+  .kpi .kh small{font-size:10px;color:#999;font-weight:400}
+  .kgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+  .kcell{background:#fafafa;border-radius:10px;padding:10px 12px}
+  .kcell b{font-size:20px;font-weight:900;display:block;font-variant-numeric:tabular-nums}
+  .kcell b i{font-size:12px;font-weight:800;font-style:normal;margin-left:4px;color:var(--green)}
+  .kcell span{font-size:10px;color:#999}
+  .kcell.r b{color:var(--red)}
+  .todo{background:#fff;margin:10px 12px;border-radius:14px;padding:4px 14px}
+  .todo-row{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #f5f5f5;font-size:13px;cursor:pointer}
+  .todo-row:last-child{border-bottom:0}
+  .todo-row .ti{font-size:19px;margin-right:10px;display:inline-flex;align-items:center}
+  .todo-row .ti svg{width:19px;height:19px}
+  .todo-row .num{margin-left:auto;background:var(--red);color:#fff;font-size:11px;border-radius:9px;padding:1px 8px;font-weight:700}
+  .todo-row .arr{color:#ccc;margin-left:8px;font-size:14px}
+  .quick{background:#fff;margin:10px 12px;border-radius:14px;padding:12px}
+  .quick h4{font-size:13px;margin-bottom:10px}
+  .qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 4px}
+  .qgrid a{text-align:center;font-size:10px;color:#444;text-decoration:none;cursor:pointer}
+  .qgrid .em{width:44px;height:44px;border-radius:12px;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:21px}
+  .chart{background:#fff;margin:10px 12px;border-radius:14px;padding:12px 14px}
+  .chart h4{font-size:13px;margin-bottom:6px;display:flex;justify-content:space-between}
+  .chart h4 small{color:#999;font-size:10px;font-weight:400}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:110px;padding-top:8px}
+  .bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+  .bars .b i{width:60%;background:linear-gradient(180deg,#ff6a4d,#e02e24);border-radius:4px 4px 0 0;display:block}
+  .bars .b span{font-size:9px;color:#999}
+  .bars .b.hi i{background:linear-gradient(180deg,#ffcf3d,#ff9d2e)}
+
+  /* 分类占比 / 销量前五（后端真实统计） */
+  .stat-list{margin-top:4px}
+  .stat-row{display:flex;align-items:center;gap:8px;font-size:12px;padding:7px 0}
+  .stat-row .rk{flex:none;width:16px;text-align:center;color:#bbb;font-weight:800}
+  .stat-row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#555}
+  .stat-row .bar{flex:none;width:84px;height:6px;border-radius:3px;background:#f1f1f1;overflow:hidden}
+  .stat-row .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff6a4d,#e02e24);border-radius:3px}
+  .stat-row .vl{flex:none;width:72px;text-align:right;color:var(--red);font-weight:800;font-variant-numeric:tabular-nums}
+  .stat-row .qty{flex:none;width:44px;text-align:right;color:#999;font-size:11px}
+  .empty-tip{text-align:center;color:#bbb;padding:26px 0;font-size:12px}
+
+  /* ===== 商品管理 ===== */
+  .sub-tabs{display:flex;gap:6px;background:#fff;margin:10px 12px;border-radius:12px;padding:6px}
+  .sub-tabs span{flex:1;padding:7px 0;border-radius:16px;font-size:12px;color:#666;text-align:center;cursor:pointer}
+  .sub-tabs span.on{background:var(--red);color:#fff;font-weight:700}
+  .g-card{background:#fff;margin:10px 12px;border-radius:14px;padding:12px;display:flex;gap:10px}
+  .g-card img{width:76px;height:76px;border-radius:10px;object-fit:cover;flex:none;background:#f7f7f7}
+  .g-card .gi{flex:1;min-width:0}
+  .g-card .gi b{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+  .g-card .gi .gp{color:var(--red);font-weight:900;font-size:15px;margin-top:4px}
+  .g-card .gi .gs{font-size:10px;color:#999;margin-top:3px}
+  .g-card .gi .gs i{font-style:normal;color:#b12704;font-weight:700;margin-left:6px}
+  .g-act{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+  .switch{width:44px;height:26px;border-radius:14px;background:#ddd;position:relative;cursor:pointer;transition:.25s;flex:none}
+  .switch i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .switch.on{background:var(--red)}
+  .switch.on i{left:21px}
+  .mini-btn{border:1px solid #ddd;background:#fff;border-radius:14px;padding:4px 12px;font-size:11px;color:#555;cursor:pointer;margin-top:8px}
+  .mini-btn.red{color:var(--red);border-color:var(--red)}
+  .fab{position:absolute;right:14px;bottom:96px;background:linear-gradient(90deg,#ff5b4d,#e02e24);color:#fff;font-size:13px;font-weight:800;border-radius:24px;padding:12px 20px;box-shadow:0 6px 16px rgba(224,46,36,.35);cursor:pointer;z-index:20;border:0}
+
+  /* ===== 订单 ===== */
+  .o-card{background:#fff;margin:10px 12px;border-radius:14px;overflow:hidden}
+  .o-card .oh{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-size:12px;border-bottom:1px solid #f5f5f5}
+  .o-card .oh b{font-size:13px}
+  .o-card .oh .st{color:var(--red);font-weight:700}
+  .o-card .oi{display:flex;gap:10px;padding:12px 14px}
+  .o-card .oi img{width:60px;height:60px;border-radius:8px;object-fit:cover;flex:none;background:#f7f7f7}
+  .o-card .oi .nm{font-size:12px;flex:1;line-height:1.45}
+  .o-card .oi .pr{text-align:right;font-size:11px;color:#888}
+  .o-card .oi .pr b{color:var(--red);font-size:15px;display:block}
+  .o-card .of{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;border-top:1px solid #f5f5f5}
+  .o-card .of button{border:1px solid #ddd;background:#fff;border-radius:16px;padding:6px 14px;font-size:11px;color:#555;cursor:pointer}
+  .o-card .of button.primary{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+
+  /* ===== 我的 ===== */
+  .me-hero{background:linear-gradient(160deg,#ffd9c9,#ffe9df);padding:16px 16px 44px;position:relative}
+  .me-top{display:flex;align-items:center;gap:12px}
+  .me-top .av{width:56px;height:56px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;border:2px solid #fff}
+  .me-top .nm{font-size:17px;font-weight:800}
+  .me-top .sc{font-size:11px;color:#8a6a5a;margin-top:4px}
+  .me-top .sc b{color:var(--red)}
+  .fund{margin:-30px 12px 10px;background:linear-gradient(135deg,#2b3a5c,#3f5487);border-radius:14px;padding:14px;color:#fff;position:relative;overflow:hidden}
+  .fund::after{content:"¥";position:absolute;right:8px;bottom:-26px;font-size:110px;color:rgba(255,255,255,.07);font-weight:900}
+  .fund .t{font-size:13px;font-weight:800}
+  .fund .v{font-size:30px;font-weight:900;color:var(--gold);margin:6px 0;font-variant-numeric:tabular-nums;position:relative;z-index:2}
+  .fund .fr{display:flex;gap:8px;position:relative;z-index:2}
+  .fund .fr button{flex:1;border:0;border-radius:16px;padding:8px 0;font-size:12px;font-weight:800;cursor:pointer}
+  .fund .fr .w{background:linear-gradient(90deg,#ffcf3d,#ff9d2e);color:#5a3400}
+  .fund .fr .r{background:rgba(255,255,255,.15);color:#fff}
+  .me-list{background:#fff;margin:10px 12px;border-radius:14px;padding:0 14px}
+  .me-row{display:flex;align-items:center;padding:14px 0;border-bottom:1px solid #f5f5f5;font-size:14px;cursor:pointer}
+  .me-row:last-child{border-bottom:0}
+  .me-row .em{font-size:19px;margin-right:10px}
+  .me-row .arr{margin-left:auto;color:#ccc;font-size:14px}
+  .me-row .num{margin-left:auto;background:var(--red);color:#fff;font-size:10px;border-radius:9px;padding:1px 7px}
+  .me-row .num+.arr{margin-left:8px}
+
+  /* ===== 二级页 ===== */
+  /* 关闭态 visibility:hidden：宽屏桌面上二级页 translateX(100%) 会停在手机框右侧可见，必须彻底隐藏 */
+  .subpage{position:fixed;inset:0;z-index:80;background:var(--bg);max-width:480px;margin:0 auto;transform:translateX(100%);visibility:hidden;pointer-events:none;transition:transform .28s cubic-bezier(.3,.85,.3,1),visibility 0s .28s;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.25)}
+  .subpage.show{transform:translateX(0);visibility:visible;pointer-events:auto;transition:transform .28s cubic-bezier(.3,.85,.3,1)}
+  .sub-head{height:52px;flex:none;background:#fff;display:flex;align-items:center;padding:0 14px;gap:8px;border-bottom:1px solid #eee}
+  .sub-back{font-size:32px;line-height:1;cursor:pointer;width:34px;color:#333;margin-left:-6px}
+  .sub-head b{font-size:16px;flex:1;text-align:center;margin-right:34px}
+  .sub-scroll{flex:1;overflow-y:auto;padding-bottom:24px;-webkit-overflow-scrolling:touch}
+  .form-card{background:#fff;margin:10px 12px;border-radius:14px;padding:6px 14px}
+  .form-row{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #f4f4f4;font-size:13px}
+  .form-row:last-child{border-bottom:0}
+  .form-row label{width:82px;color:#666;flex:none}
+  .form-row input,.form-row select,.form-row textarea{flex:1;border:0;outline:0;background:transparent;font-size:13px;color:#222;min-width:0}
+  .form-row textarea{border:1px solid #eee;border-radius:10px;padding:9px;background:#fafafa;resize:none}
+  .form-row input::placeholder{color:#bbb}
+  .btn-main{width:calc(100% - 24px);margin:10px 12px;border:0;background:linear-gradient(90deg,#ff5b4d,#e02e24);color:#fff;font-size:15px;font-weight:800;padding:13px;border-radius:26px;cursor:pointer;box-shadow:0 4px 12px rgba(224,46,36,.25)}
+  .btn-main:active{transform:translateY(2px)}
+  .rev-card{background:#fff;margin:10px 12px;border-radius:14px;padding:12px 14px}
+  .rev-card .u{display:flex;align-items:center;gap:8px;font-size:12px;color:#888}
+  .rev-card .u i{width:26px;height:26px;border-radius:50%;background:#ffe0d4;display:inline-flex;align-items:center;justify-content:center;font-style:normal;color:var(--red)}
+  .rev-card p{font-size:13px;margin:8px 0;line-height:1.5}
+  .rev-card .stars{color:var(--gold);font-size:12px;display:inline-flex;align-items:center;gap:2px}
+  .rev-card .stars .st-on{color:var(--gold)}
+  .rev-card .stars .st-off{color:#e0ddd6}
+  .rev-card textarea{width:100%;border:1px solid #eee;border-radius:10px;padding:9px;font-size:12px;outline:0;resize:none;background:#fafafa}
+  .stat-line{display:flex;justify-content:space-between;padding:9px 0;font-size:12px;color:#777}
+  .stat-line b{color:#222}
+  .hl b{color:var(--red);font-size:16px}
+  .alert{background:#fff7e6;border:1px solid #ffe1a6;color:#a36a00;border-radius:10px;padding:10px 12px;font-size:11px;margin:10px 12px;line-height:1.6}
+
+  /* ===== 弹层 / toast ===== */
+  .mask{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .25s}
+  .mask.show{opacity:1;pointer-events:auto}
+  .modal{width:100%;max-width:330px;background:#fff;border-radius:18px;padding:22px 18px 18px;text-align:center;position:relative;transform:scale(.85);transition:transform .25s}
+  .mask.show .modal{transform:scale(1)}
+  .modal .x{position:absolute;top:10px;right:14px;font-size:22px;color:#999;cursor:pointer}
+  .modal h2{font-size:18px;margin-bottom:6px}
+  .modal .mc{font-size:13px;color:#666;line-height:1.7}
+  .modal .num{font-size:34px;font-weight:900;color:var(--red);margin:10px 0}
+  .modal button.get{width:100%;border:0;background:linear-gradient(90deg,#ff5b4d,#e02e24);color:#fff;font-size:15px;font-weight:800;padding:12px;border-radius:24px;margin-top:14px;cursor:pointer}
+  #toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%) translateY(20px);background:rgba(0,0,0,.82);color:#fff;font-size:13px;padding:10px 18px;border-radius:20px;z-index:200;opacity:0;transition:.3s;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ===== 商家登录 ===== */
+  #maskLogin{position:fixed;inset:0;background:linear-gradient(160deg,#e02e24,#f0452f);z-index:300;display:flex;align-items:center;justify-content:center;padding:24px}
+  #maskLogin.hide{display:none}
+  .login-box{width:100%;max-width:330px;background:#fff;border-radius:18px;padding:30px 22px 22px;text-align:center}
+  .login-box .lg{font-size:24px;font-weight:900;color:var(--red)}
+  .login-box .ls{font-size:11px;color:#999;margin:6px 0 18px}
+  .login-box input{width:100%;border:1px solid #eee;border-radius:12px;padding:12px;font-size:14px;outline:0;background:#fafafa;margin-bottom:10px}
+  .login-box input:focus{border-color:var(--red)}
+  .login-box button{width:100%;border:0;background:linear-gradient(90deg,#ff5b4d,#e02e24);color:#fff;font-size:15px;font-weight:800;padding:13px;border-radius:26px;cursor:pointer}
+  .login-box .ltip{font-size:10px;color:#bbb;margin-top:12px;line-height:1.7}
+
+  /* ===== tabbar ===== */
+  .tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;display:flex;box-shadow:0 -2px 12px rgba(0,0,0,.08);z-index:50;padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{flex:1;text-align:center;color:#999;font-size:10px;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+  .tabbar a.on{color:var(--red)}
+  .tabbar a .ti{font-size:22px;font-style:normal;line-height:1}
+</style>
+<script src="lucide.min.js"></script>
+</head>
+<body>
+<div class="phone">
+
+  <!-- ============ 经营看板 ============ -->
+  <section class="page on" id="page-dash">
+    <div class="m-head">
+      <div class="r1">
+        <div class="shop">禾集优选 · 旗舰店</div>
+        <span class="lvl">金牌店铺</span>
+        <div class="bell" onclick="openSubView('notice')"><i data-lucide="bell" width="18" height="18" style="vertical-align:-3px"></i><i id="bellNum">0</i></div>
+      </div>
+      <div class="r2" id="dashSub">经营数据来自禾集后端 · 实时统计</div>
+    </div>
+
+    <div class="kpi">
+      <div class="kh">今日经营数据 <small>仅统计已完成订单</small></div>
+      <div class="kgrid">
+        <div class="kcell r"><b id="kpiSales">¥0.00</b><span>今日营业额（元）</span></div>
+        <div class="kcell"><b id="kpiOrders">0</b><span>今日成交订单</span></div>
+        <div class="kcell"><b id="kpiGoods">0</b><span>在售商品（件）</span></div>
+        <div class="kcell"><b id="kpiShip">0</b><span>待发货订单</span></div>
+      </div>
+    </div>
+
+    <div class="todo">
+      <div class="todo-row" onclick="goTab('order','待发货')"><span class="ti"><i data-lucide="package-2" width="18" height="18" style="vertical-align:-3px"></i></span>待发货订单<span class="num" id="todoShip">0</span><span class="arr">›</span></div>
+      <div class="todo-row" onclick="openSubView('reviews')"><span class="ti"><i data-lucide="star" width="18" height="18" style="vertical-align:-3px"></i></span>待回复评价<span class="num" id="todoRev">0</span><span class="arr">›</span></div>
+      <div class="todo-row" onclick="goTab('goods')"><span class="ti"><i data-lucide="alert-triangle" width="18" height="18" style="vertical-align:-3px"></i></span>库存预警商品<span class="num" id="todoStock">0</span><span class="arr">›</span></div>
+    </div>
+
+    <div class="quick">
+      <h4>常用功能</h4>
+      <div class="qgrid">
+        <a onclick="goTab('goods')"><div class="em" style="background:#fff0e8"><i data-lucide="shopping-bag" width="24" height="24"></i></div>商品管理</a>
+        <a onclick="goTab('order')"><div class="em" style="background:#fff7e0"><i data-lucide="clipboard-list" width="24" height="24"></i></div>订单管理</a>
+        <a onclick="openSubView('seckill')"><div class="em" style="background:#ffecec"><i data-lucide="zap" width="24" height="24"></i></div>秒杀设置</a>
+        <a onclick="openSubView('coupon')"><div class="em" style="background:#fff0f5"><i data-lucide="ticket-percent" width="24" height="24"></i></div>优惠券</a>
+        <a onclick="openSubView('group')"><div class="em" style="background:#eef4ff"><i data-lucide="users-round" width="24" height="24"></i></div>拼团管理</a>
+        <a onclick="openSubView('reviews')"><div class="em" style="background:#f0fff4"><i data-lucide="message-circle" width="24" height="24"></i></div>评价管理</a>
+        <a onclick="openSubView('withdraw')"><div class="em" style="background:#f2f0ff"><i data-lucide="wallet" width="24" height="24"></i></div>资金提现</a>
+        <a onclick="openSubView('msg')"><div class="em" style="background:#fff4e6"><i data-lucide="headphones" width="24" height="24"></i></div>客服消息</a>
+      </div>
+    </div>
+
+    <div class="chart">
+      <h4>近 7 日销售额 <small>单位：元 · 仅已完成订单</small></h4>
+      <div class="bars" id="chartBars"></div>
+    </div>
+
+    <div class="chart">
+      <h4>分类占比 <small>近 7 日成交额</small></h4>
+      <div class="stat-list" id="catStats"></div>
+    </div>
+
+    <div class="chart">
+      <h4>销量前五 <small>近 7 日 · 按销量</small></h4>
+      <div class="stat-list" id="topStats"></div>
+    </div>
+  </section>
+
+  <!-- ============ 商品管理 ============ -->
+  <section class="page" id="page-goods">
+    <div class="m-head">
+      <div class="r1"><div class="shop">商品管理</div></div>
+      <div class="r2" id="goodsMeta">加载中…</div>
+    </div>
+    <div class="sub-tabs" id="gtabs">
+      <span class="on" onclick="gTab('all',this)">全部</span><span onclick="gTab('on',this)">在售中</span><span onclick="gTab('off',this)">已下架</span>
+    </div>
+    <div id="glist"></div>
+    <button class="fab" onclick="openSubView('addgood')">+ 新增商品</button>
+  </section>
+
+  <!-- ============ 订单 ============ -->
+  <section class="page" id="page-order">
+    <div class="m-head">
+      <div class="r1"><div class="shop">订单管理</div></div>
+      <div class="r2" id="orderMeta">加载中…</div>
+    </div>
+    <div class="sub-tabs" id="otabs">
+      <span class="on" onclick="oTab('全部',this)">全部</span><span onclick="oTab('待发货',this)">待发货</span><span onclick="oTab('配送中',this)">配送中</span><span onclick="oTab('已完成',this)">已完成</span><span onclick="oTab('已取消',this)">已取消</span>
+    </div>
+    <div id="olist"></div>
+  </section>
+
+  <!-- ============ 我的（店铺） ============ -->
+  <section class="page" id="page-me">
+    <div class="me-hero">
+      <div class="me-top">
+        <div class="av"><i data-lucide="store" width="18" height="18" style="vertical-align:-3px"></i></div>
+        <div><div class="nm">禾集优选 · 旗舰店</div><div class="sc">商品 / 订单 / 评价 / 统计 <b>均为后端真实数据</b></div></div>
+      </div>
+    </div>
+
+    <div class="fund">
+      <div class="t">近 7 日成交额（元）</div>
+      <div class="v" id="fundV">¥0.00</div>
+      <div class="fr">
+        <button class="w" onclick="openSubView('withdraw')">提现</button>
+        <button class="r" onclick="openSubView('bill')">明细</button>
+      </div>
+    </div>
+
+    <div class="me-list">
+      <div class="me-row" onclick="openSubView('coupon')"><span class="em"><i data-lucide="ticket-percent" width="18" height="18" style="vertical-align:-3px"></i></span>优惠券管理<span class="num">4</span><span class="arr">›</span></div>
+      <div class="me-row" onclick="openSubView('seckill')"><span class="em"><i data-lucide="zap" width="18" height="18" style="vertical-align:-3px"></i></span>限时秒杀<span class="arr">›</span></div>
+      <div class="me-row" onclick="openSubView('group')"><span class="em"><i data-lucide="users-round" width="18" height="18" style="vertical-align:-3px"></i></span>拼团管理<span class="arr">›</span></div>
+      <div class="me-row" onclick="openSubView('reviews')"><span class="em"><i data-lucide="message-circle" width="18" height="18" style="vertical-align:-3px"></i></span>评价管理<span class="num" id="meRev">0</span><span class="arr">›</span></div>
+    </div>
+    <div class="me-list">
+      <div class="me-row" onclick="openSubView('msg')"><span class="em"><i data-lucide="headphones" width="18" height="18" style="vertical-align:-3px"></i></span>客服消息<span class="arr">›</span></div>
+      <div class="me-row" onclick="openSubView('shopset')"><span class="em"><i data-lucide="settings" width="18" height="18" style="vertical-align:-3px"></i></span>店铺设置<span class="arr">›</span></div>
+      <div class="me-row" onclick="openSubView('bill')"><span class="em"><i data-lucide="receipt-text" width="18" height="18" style="vertical-align:-3px"></i></span>结算账单<span class="arr">›</span></div>
+      <div class="me-row" onclick="location.href='/'"><span class="em"><i data-lucide="shopping-cart" width="18" height="18" style="vertical-align:-3px"></i></span>返回顾客端「禾集」<span class="arr">›</span></div>
+      <div class="me-row" onclick="doLogout()"><span class="em"><i data-lucide="log-out" width="18" height="18" style="vertical-align:-3px"></i></span>退出登录<span class="arr">›</span></div>
+    </div>
+    <div style="text-align:center;font-size:10px;color:#bbb;padding:8px 0 4px">禾集商家版 v2.4.0 · 商品/订单/评价/统计/活动/店铺设置均为后端真实数据</div>
+  </section>
+
+  <!-- tabbar -->
+  <nav class="tabbar">
+    <a class="on" data-tab="dash" onclick="goTab('dash')"><i class="ti"><i data-lucide="bar-chart-3" width="18" height="18" style="vertical-align:-3px"></i></i>经营</a>
+    <a data-tab="goods" onclick="goTab('goods')"><i class="ti"><i data-lucide="shopping-bag" width="18" height="18" style="vertical-align:-3px"></i></i>商品</a>
+    <a data-tab="order" onclick="goTab('order')"><i class="ti"><i data-lucide="clipboard-list" width="18" height="18" style="vertical-align:-3px"></i></i>订单</a>
+    <a data-tab="me" onclick="goTab('me')"><i class="ti"><i data-lucide="store" width="18" height="18" style="vertical-align:-3px"></i></i>我的</a>
+  </nav>
+</div>
+
+<!-- ============ 二级页 ============ -->
+<div class="subpage" id="subpage">
+  <div class="sub-head"><span class="sub-back" onclick="closeSubView()"><i data-lucide="chevron-left" width="20" height="20" style="vertical-align:-4px"></i></span><b id="subTitle"></b></div>
+  <div class="sub-scroll" id="subBody"></div>
+</div>
+
+<!-- 发货弹窗 -->
+<div class="mask" id="maskShip">
+  <div class="modal">
+    <span class="x" onclick="closeMask('maskShip')"><i data-lucide="x" width="18" height="18" style="vertical-align:-3px"></i></span>
+    <h2>订单发货</h2>
+    <div class="mc" id="shipInfo" style="text-align:left;padding:8px 4px"></div>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <span style="font-size:12px;color:#888">仅标记演示订单发货，系统未接入快递服务或运单保存。</span>
+    </div>
+    <button class="get" onclick="doShip()">确认发货</button>
+  </div>
+</div>
+
+<!-- 商家登录（真实 /api/admin-login） -->
+<div id="maskLogin">
+  <div class="login-box">
+    <div class="lg">禾集商家版</div>
+    <div class="ls">禾集优选 · 旗舰店 管理后台</div>
+    <input id="adminPwd" type="password" placeholder="请输入商家口令" onkeydown="if(event.key==='Enter')doAdminLogin()" />
+    <button onclick="doAdminLogin()">登录商家后台</button>
+    <div class="ltip">口令校验通过 Rust 后端 /api/admin-login<br/>登录后商品、订单、评价、统计均为真实数据</div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="merchant-api.js"></script>
+<script>
+  /* ================= 真实 API 数据层 ================= */
+  const ADM_TOKEN_KEY = "heji_admin_token";
+  /* 后端价格以「分」为整数存储，展示时换算为元 */
+  const yuan = (cents) => (Number(cents || 0) / 100).toFixed(2);
+  const WEEK = ["周日","周一","周二","周三","周四","周五","周六"];
+
+  const merchantApi = HejiMerchant.createMerchantApi(window,{onExpired:showLogin});
+  const merchantActions = HejiMerchant.createMerchantActions({feedback:toast,token:merchantApi.token});
+  const mapi = merchantApi.request;
+  const runAction = merchantActions.run;
+
+  function showLogin(){ document.getElementById("maskLogin").classList.remove("hide"); }
+  function hideLogin(){ document.getElementById("maskLogin").classList.add("hide"); }
+  async function doAdminLogin(){
+    const pwd = document.getElementById("adminPwd").value;
+    if(!pwd){ toast("请输入商家口令"); return; }
+    return runAction("login", async()=>{
+    try{
+      const r = await mapi("admin-login", { password: pwd });
+      localStorage.setItem(ADM_TOKEN_KEY, r.token);
+      document.getElementById("adminPwd").value = "";
+      hideLogin();
+      toast("登录成功，正在加载真实数据");
+      await loadAll();
+    }catch(e){ toast(e.message); }
+    });
+  }
+  function doLogout(){
+    localStorage.removeItem(ADM_TOKEN_KEY);
+    location.reload();
+  }
+
+  /* 商品 / 订单 / 评价 / 统计：全部来自 Rust 后端 */
+  let goods = [];          // product 表：{id,name,category,origin,unit,price(分),stock,image,description,active,version}
+  let orders = [];         // orders + items：{id,recipient,phone,address,created,status,total(分),items[]}
+  let reviews = [];        // review 联表：{oid,pid,rating,comment,reply,replied,created,username,name}
+  let statsData = null;    // stats(days=7)：{daily:[{day,count,amount}],categories,top}
+  let imgMap = {};         // image_id -> 预置图片路径（上传图走 /photo/{id}）
+  let cats = [];           // 分类名列表
+  let curView = "";        // 当前二级页，用于数据刷新后重绘
+  let mstate = null;       // 商家持久化状态（app_state scope=merchant）
+  let mver = 0;
+  let allUsers = {};       // 顾客状态汇总（售后/催发货/客服消息）
+  let userNames = {};      // 账号 id -> 用户名（后台展示用，避免直接暴露账号哈希）
+  const DEFAULT_MSTATE = {
+    shop: { name:"禾集优选 · 旗舰店", category:"生鲜果蔬", address:"云南省昆明市呈贡区", returnAddress:"同发货地址", phone:"0871-8888 6688", autoConfirm:"发货后 10 天" },
+    coupons: [
+      {nm:"新人立减券", amt:5, cond:"无门槛 · 全场可用", got:2314, total:5000, on:true},
+      {nm:"满 59 减 10", amt:10, cond:"满 59 元可用 · 水果类", got:1180, total:3000, on:true},
+      {nm:"满 99 减 20", amt:20, cond:"满 99 元可用 · 全场", got:642, total:2000, on:true},
+      {nm:"月卡专享券", amt:8, cond:"月卡用户专享 · 每月 1 张", got:3520, total:8000, on:false}
+    ],
+    seckills: [], groups: [], withdraws: []
+  };
+
+  let stateRevision=0, loadRevision=0;
+  async function loadMState(){
+    const revision=++stateRevision, owner=merchantApi.token();
+    try{
+      const [r, u] = await Promise.all([
+        mapi("state-get", { scope: "merchant" }),
+        mapi("state-get", { scope: "all-users" })
+      ]);
+      if(revision!==stateRevision||owner!==merchantApi.token())return;
+      mstate = Object.assign({}, DEFAULT_MSTATE, r.data || {});
+      mstate.shop = Object.assign({}, DEFAULT_MSTATE.shop, (r.data || {}).shop || {});
+      mver = r.version;
+      allUsers = u.data || {};
+    }catch(e){ if(revision===stateRevision&&owner===merchantApi.token()&&!mstate)mstate=Object.assign({},DEFAULT_MSTATE); }
+  }
+  async function saveMState(update){
+    // Read the server snapshot at the head of the merchant lane; no blind
+    // retry on ambiguous transport failure or version conflict.
+    const cur=await mapi("state-get",{scope:"merchant"});
+    const base=Object.assign({},DEFAULT_MSTATE,cur.data||{});
+    base.shop=Object.assign({},DEFAULT_MSTATE.shop,base.shop||{});
+    const next=Object.assign({},base,update(base));
+    const r=await mapi("state-set",{scope:"merchant",data:next,version:cur.version});
+    ++stateRevision; mstate=next;mver=r.version;
+  }
+  async function replyUserState(scope, update){
+    const cur=await mapi("state-get",{scope});
+    const merged=Object.assign({},cur.data||{},update(cur.data||{}));
+    await mapi("state-set",{scope,data:merged,version:cur.version});
+    ++stateRevision; allUsers={...allUsers,[scope]:merged};
+  }
+
+  /* 预置图走 imgMap（images/N.jpg），上传图走 /photo/{id} */
+  const imgUrl = (image) => imgMap[String(image)] || ("/photo/" + image);
+  const gOn = (g) => g.active === 1;
+  const gWarn = (g) => Number(g.stock) <= 50;
+  const oItems = (o) => o.items || [];
+  const oFirst = (o) => oItems(o)[0] || {};
+  const oBuyer = (o) => o.recipient || "顾客";
+  const oPhone = (o) => String(o.phone || "").replace(/^(\d{3})\d{4}(\d{4})$/, "$1****$2");
+  const oTime = (o) => String(o.created || "").slice(5, 16);
+  const dayLabel = (d) => { const t = new Date(String(d) + "T00:00:00"); return isNaN(t.getTime()) ? String(d) : WEEK[t.getDay()]; };
+
+  async function loadAll(){
+    const revision=++loadRevision, owner=merchantApi.token();
+    const [prod, ord, rev, st, us] = await Promise.all([
+      mapi("products"), mapi("all"), mapi("reviews"), mapi("stats", { days: 7 }), mapi("users")
+    ]);
+    if(owner!==merchantApi.token())throw new Error("商家会话已变更，请重新操作");
+    if(revision!==loadRevision)return;
+    goods = prod.goods || [];
+    imgMap = prod.images || {};
+    cats = prod.categories || [];
+    orders = ord || [];
+    reviews = rev || [];
+    statsData = st;
+    /* 账号 id -> 用户名：客服消息与消息中心展示顾客昵称，而不是内部账号哈希 */
+    userNames = {};
+    (us || []).forEach(u => { if (u && u.id) userNames[u.id] = u.username || u.id; });
+    await loadMState();
+    if(owner!==merchantApi.token())throw new Error("商家会话已变更，请重新操作");
+    if(revision!==loadRevision)return;
+    renderDash(); renderGoods(); renderOrders();
+    if (curView === "reviews") openSubView("reviews");
+  }
+  async function refreshAfterWrite(){
+    const owner=merchantApi.token();
+    try{await loadAll();return "";}catch(e){
+      if(owner!==merchantApi.token())throw e;
+      return " · 数据刷新失败，请重新进入核对";
+    }
+  }
+
+  /* 星级用 lucide 矢量星图标，避免文本星形符号 */
+  function starRow(n){
+    let h='';
+    for(let i=1;i<=5;i++){
+      /* 实心星填充 currentColor 以区分高低分，空心星仅描边 */
+      const fill=i<=n?' fill="currentColor"':'';
+      h+='<i data-lucide="'+(i<=n?'star':'star-off')+'" width="14" height="14" style="vertical-align:-2px" class="'+(i<=n?'st-on':'st-off')+'"'+fill+'></i>';
+    }
+    return h;
+  }
+  /* ================= 通用 ================= */
+  function toast(s){const t=document.getElementById("toast");t.textContent=s;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1800)}
+  const esc=(s)=>String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+  const merchantMessageRole=m=>{
+    if(m?.role==="buyer"||m?.role==="merchant")return m.role;
+    if(m?.me===false&&/^(您好，我是禾集专属客服|订单、国补券、月卡、售后相关问题都可以|收到～ 关于「)/.test(m.t||""))return "demo";
+    return "legacy";
+  };
+  const merchantChatDrafts=new Map();
+  const listUserStates=()=>Object.entries(allUsers).map(([scope,data])=>({
+    scope,
+    user:userNames[scope]||scope.replace(/^user:/,""),
+    data:data||{}
+  }));
+  function goTab(tab,sub){
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("on"));
+    document.getElementById("page-"+tab).classList.add("on");
+    document.querySelectorAll(".tabbar a").forEach(a=>a.classList.toggle("on",a.dataset.tab===tab));
+    if(tab==="order"&&sub) oFilter=sub;
+    if(tab==="order") renderOrders();
+    if(tab==="goods") renderGoods();
+    window.scrollTo(0,0);
+  }
+  function closeMask(id){document.getElementById(id).classList.remove("show")}
+  function openMask(id){document.getElementById(id).classList.add("show")}
+
+  /* ================= 经营看板（真实统计） ================= */
+  function renderDash(){
+    if (mstate && mstate.shop && mstate.shop.name) document.querySelector("#page-dash .shop").textContent = mstate.shop.name;
+    const daily = (statsData && statsData.daily) || [];
+    const today = daily[daily.length - 1] || { count: 0, amount: 0 };
+    const weekAmount = daily.reduce((s, d) => s + (d.amount || 0), 0);
+    const onSale = goods.filter(gOn).length;
+    const ship = orders.filter(o => o.status === "待发货").length;
+    const low = goods.filter(gWarn).length;
+    const unreplied = reviews.filter(r => !r.replied).length;
+
+    document.getElementById("kpiSales").textContent = "¥" + yuan(today.amount);
+    document.getElementById("kpiOrders").textContent = today.count;
+    document.getElementById("kpiGoods").textContent = onSale;
+    document.getElementById("kpiShip").textContent = ship;
+    document.getElementById("todoShip").textContent = ship;
+    document.getElementById("todoRev").textContent = unreplied;
+    document.getElementById("todoStock").textContent = low;
+    document.getElementById("meRev").textContent = unreplied;
+    document.getElementById("bellNum").textContent = ship + unreplied;
+    document.getElementById("fundV").textContent = "¥" + yuan(weekAmount);
+
+    /* 近 7 日销售额柱状图 */
+    const max = Math.max(1, ...daily.map(d => d.amount || 0));
+    document.getElementById("chartBars").innerHTML = daily.length ? daily.map((d, i) => {
+      const h = Math.max(3, Math.round((d.amount || 0) / max * 100));
+      return '<div class="b'+(i === daily.length - 1 ? " hi" : "")+'"><i style="height:'+h+'%"></i><span>'+esc(dayLabel(d.day))+'</span></div>';
+    }).join("") : '<div class="empty-tip" style="width:100%">暂无成交数据</div>';
+
+    /* 分类占比 */
+    const catsStat = (statsData && statsData.categories) || [];
+    const catSum = catsStat.reduce((s, c) => s + (c.amount || 0), 0) || 1;
+    document.getElementById("catStats").innerHTML = catsStat.length ? catsStat.map(c =>
+      '<div class="stat-row">'+
+        '<span class="nm">'+esc(c.category)+'</span>'+
+        '<span class="bar"><i style="width:'+Math.round((c.amount || 0) / catSum * 100)+'%"></i></span>'+
+        '<span class="vl">¥'+yuan(c.amount)+'</span>'+
+      '</div>').join("") : '<div class="empty-tip">近 7 日暂无分类成交</div>';
+
+    /* 销量前五 */
+    const top = (statsData && statsData.top) || [];
+    document.getElementById("topStats").innerHTML = top.length ? top.map((t, i) =>
+      '<div class="stat-row">'+
+        '<span class="rk">'+(i + 1)+'</span>'+
+        '<span class="nm">'+esc(t.name)+'</span>'+
+        '<span class="qty">'+t.qty+' 件</span>'+
+        '<span class="vl">¥'+yuan(t.amount)+'</span>'+
+      '</div>').join("") : '<div class="empty-tip">近 7 日暂无销量数据</div>';
+  }
+
+  /* ================= 商品管理（真实数据 + 真实写接口） ================= */
+  let gFilter="all";
+  function gTab(f,el){gFilter=f;document.querySelectorAll("#gtabs span").forEach(s=>s.classList.remove("on"));el.classList.add("on");renderGoods()}
+  function renderGoods(){
+    const list=goods.filter(g=>gFilter==="all"||(gFilter==="on"?gOn(g):!gOn(g)));
+    document.getElementById("glist").innerHTML=list.length?list.map(g=>
+      '<div class="g-card">'+
+        '<img src="'+esc(imgUrl(g.image))+'" alt=""/>'+
+        '<div class="gi">'+
+          '<b>'+esc(g.name)+'</b>'+
+          '<div class="gp">¥'+yuan(g.price)+'</div>'+
+          '<div class="gs">'+esc(g.category)+' · 库存 '+g.stock+' 件'+(gWarn(g)?'<i>库存告急</i>':'')+'</div>'+
+        '</div>'+
+        '<div class="g-act">'+
+          '<div class="switch '+(gOn(g)?"on":"")+'" onclick="tgGoods('+g.id+')"><i></i></div>'+
+          '<button class="mini-btn" onclick="openSubView(\'price\','+g.id+')">改价</button>'+
+        '</div>'+
+      '</div>').join(""):'<div class="empty-tip">该分类下暂无商品</div>';
+    const onSale = goods.filter(gOn).length;
+    document.getElementById("goodsMeta").textContent = '共 '+goods.length+' 件商品 · 在售 '+onSale+' · 下架 '+(goods.length - onSale);
+  }
+
+  /* 商品写回后端：save 需要完整商品字段 + id/version 做乐观锁 */
+  function productPayload(g, patch){
+    return {
+      id: g.id, version: g.version,
+      name: patch.name !== undefined ? patch.name : g.name,
+      category: patch.category !== undefined ? patch.category : g.category,
+      origin: patch.origin !== undefined ? patch.origin : g.origin,
+      unit: patch.unit !== undefined ? patch.unit : g.unit,
+      price: patch.price !== undefined ? patch.price : g.price,
+      stock: patch.stock !== undefined ? patch.stock : g.stock,
+      image: patch.image !== undefined ? patch.image : g.image,
+      description: patch.description !== undefined ? patch.description : g.description,
+      active: patch.active !== undefined ? patch.active : g.active
+    };
+  }
+  async function tgGoods(id){
+    const g = goods.find(x => x.id === id);
+    if(!g) return;
+    if(!gOn(g) && Number(g.stock) === 0){ toast("库存为 0，无法上架，请先补货"); return; }
+    const wasOn = gOn(g);
+    return runAction("product:"+g.id,async()=>{
+    try{
+      await mapi("save", productPayload(g, { active: wasOn ? 0 : 1 }));
+      const note=await refreshAfterWrite();
+      toast((wasOn ? "商品已下架，买家端将不可见" : "已上架，进入在售列表")+note);
+    }catch(e){ toast(e.message); }
+    });
+  }
+
+  /* ================= 订单（真实数据 + 真实发货） ================= */
+  let oFilter="全部";
+  function oTab(f,el){oFilter=f;document.querySelectorAll("#otabs span").forEach(s=>s.classList.remove("on"));el.classList.add("on");renderOrders()}
+  function renderOrders(){
+    const list=orders.filter(o=>oFilter==="全部"||o.status===oFilter);
+    document.getElementById("olist").innerHTML=list.length?list.map(o=>{
+      const it = oFirst(o);
+      const more = oItems(o).length > 1 ? ' 等 '+oItems(o).length+' 种商品' : '';
+      return '<div class="o-card">'+
+        '<div class="oh"><b>'+esc(oBuyer(o))+'</b><span class="st">'+esc(o.status)+'</span></div>'+
+        '<div class="oi">'+
+          '<img src="'+esc(it.image ? imgUrl(it.image) : "images/9.jpg")+'" alt=""/>'+
+          '<div class="nm">'+esc(it.name || "禾集优选好物")+more+'<br/><small style="color:#999">订单 '+o.id+' · '+esc(oTime(o))+'</small></div>'+
+          '<div class="pr"><b>¥'+yuan(o.total)+'</b>含运费</div>'+
+        '</div>'+
+        '<div class="of">'+
+          (o.status==="待发货" ? '<button onclick="ship('+o.id+')">发货</button>' : '')+
+          (o.status!=="待发货" ? '<button onclick="openSubView(\'orderdetail\','+o.id+')">'+(o.status==="配送中"?"查看物流":"查看详情")+'</button>' : '')+
+        '</div>'+
+      '</div>';
+    }).join(""):'<div class="empty-tip">该状态下暂无订单</div>';
+    const ship = orders.filter(o=>o.status==="待发货").length;
+    const todayStr = new Date().toISOString().slice(0,10);
+    const todayNew = orders.filter(o=>String(o.created||"").slice(0,10)===todayStr).length;
+    document.getElementById("orderMeta").textContent = '今日新增 '+todayNew+' 单 · 待发货 '+ship+' 单 · 共 '+orders.length+' 单';
+  }
+
+  /* 发货：后端 transition 把待发货推进到配送中（按订单 id 定位，避免筛选后下标错位） */
+  let shipId=null;
+  function ship(id){shipId=Number(id);const o=orders.find(x=>x.id===shipId);if(!o){toast("订单不存在");return}const it=oFirst(o);
+    document.getElementById("shipInfo").innerHTML='<b>'+esc(it.name||"禾集优选好物")+'</b><br/><small style="color:#999">订单 '+o.id+' · 收件人：'+esc(oBuyer(o))+' '+esc(oPhone(o))+'<br/>'+esc(o.address||"地址未填写")+'</small>';
+    openMask("maskShip");}
+  async function doShip(){
+    const o=orders.find(x=>x.id===shipId);
+    if(!o){toast("订单不存在");return}
+    if(o.status!=="待发货"){toast("当前订单不能标记发货");return;}
+    return runAction("ship:"+o.id,async()=>{
+    try{
+      await mapi("transition", { id: o.id, status: "配送中" });
+      if(shipId===o.id)closeMask("maskShip");
+      const note=await refreshAfterWrite();
+      toast("已标记发货（演示订单）"+note);
+    }catch(e){ toast(e.message); }
+    });
+  }
+
+  /* ================= 二级页 ================= */
+  const subTitles={price:"修改价格",addgood:"新增商品",reviews:"评价管理",withdraw:"资金提现",coupon:"优惠券管理",seckill:"限时秒杀",group:"拼团管理",msg:"客服消息",shopset:"店铺设置",bill:"结算账单",orderdetail:"订单详情",notice:"消息中心"};
+  let subArg=null, subRevision=0;
+  function openSubView(view,arg,refresh){
+    curView = view;
+    subArg=arg; subRevision++;
+    document.getElementById("subTitle").textContent=subTitles[view]||"";
+    document.getElementById("subBody").innerHTML=subViews[view](arg);
+    document.getElementById("subpage").classList.add("show");
+    document.getElementById("subBody").scrollTop=0;
+    /* 二级页为动态插入，需重新渲染 lucide 图标 */
+    if(window._refreshIcons) window._refreshIcons();
+    /* 打开评价页时拉取最新评价，顾客刚提交的评价无需手动刷新即可看到 */
+    if(view === "reviews" && refresh !== false){
+      mapi("reviews").then(r => {
+        if(curView === "reviews"){ reviews = r || []; openSubView("reviews", arg, false); }
+      }).catch(()=>{});
+    }
+  }
+  function closeSubView(){
+    curView = ""; subRevision++;
+    document.getElementById("subpage").classList.remove("show");
+    renderGoods();renderOrders();
+  }
+
+  const subViews={
+    price(id){
+      const g=goods.find(x=>x.id===Number(id));
+      if(!g) return '<div class="empty-tip">商品不存在或已被删除</div>';
+      return '<div class="form-card">'+
+        '<div class="stat-line"><span>商品</span><b style="flex:1;margin-left:16px;text-align:right;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(g.name)+'</b></div>'+
+        '<div class="form-row"><label>当前售价</label><b style="color:var(--red)">¥'+yuan(g.price)+'</b></div>'+
+        '<div class="form-row"><label>新售价(元)</label><input id="np" type="number" step="0.01" placeholder="输入新价格" /></div>'+
+        '<div class="form-row"><label>补充库存</label><input id="ns" type="number" placeholder="不修改请留空" /></div>'+
+      '</div>'+
+      '<div class="alert">保存后立即写入后端商品表，买家端实时生效；库存低于 50 件将触发库存预警提醒。</div>'+
+      '<button class="btn-main" onclick="savePrice('+id+')">保存修改</button>';
+    },
+    addgood(){
+      const opts = cats.length ? cats.map(c=>'<option>'+esc(c)+'</option>').join("") : '<option>新鲜蔬菜</option>';
+      const imgs = Object.keys(imgMap).map(k=>'<option value="'+esc(k)+'">图片 '+esc(k)+'.jpg</option>').join("");
+      return '<div class="form-card">'+
+        '<div class="form-row"><label>商品名称</label><input id="gnm" placeholder="例如：现摘草莓 500g 现摘现发" /></div>'+
+        '<div class="form-row"><label>售价(元)</label><input id="gpr" type="number" step="0.01" placeholder="0.00" /></div>'+
+        '<div class="form-row"><label>库存(件)</label><input id="gst" type="number" placeholder="0" /></div>'+
+        '<div class="form-row"><label>分类</label><select id="gcat">'+opts+'</select></div>'+
+        '<div class="form-row"><label>产地</label><input id="gorg" placeholder="云南 · 昆明" /></div>'+
+        '<div class="form-row"><label>规格</label><input id="gunit" placeholder="500g / 份" /></div>'+
+        '<div class="form-row"><label>商品图</label><select id="gimg">'+imgs+'</select><input id="gfile" type="file" accept="image/jpeg" onchange="uploadGoodPhoto(event)" style="max-width:170px;margin-left:8px" /><span id="gupTip" style="font-size:11px;color:#888"></span></div>'+
+        '<div class="form-row"><label>描述</label><input id="gdesc" placeholder="产地直发 · 新鲜采摘" /></div>'+
+      '</div>'+
+      '<div class="alert">提交后立即写入后端商品表并上架，买家端可见；分类必须是后台已有分类。</div>'+
+      '<button class="btn-main" onclick="addGood()">提交并上架</button>';
+    },
+    reviews(){
+      if(!reviews.length) return '<div class="empty-tip">还没有买家评价</div>';
+      return reviews.map((r,i)=>
+        '<div class="rev-card">'+
+          '<div class="u"><i>'+esc((r.username||"?")[0])+'</i>'+esc(r.username||"匿名买家")+'<span class="stars">'+starRow(r.rating)+'</span>'+
+            '<span style="margin-left:auto;font-size:10px">'+(r.replied?"已回复":"<b style='color:var(--red)'>待回复</b>")+'</span></div>'+
+          '<p>'+esc(r.comment||"")+'</p>'+
+          (r.extra ? '<p style="background:#fdf3f1;border-radius:10px;padding:8px 10px;font-size:12px;color:#8a4a42"><b>买家追评'+(r.extra_created?'（'+String(r.extra_created).slice(0,10)+'）':'')+'：</b>'+esc(r.extra||"")+'</p>' : '')+
+          '<small style="color:#bbb">商品：'+esc(r.name||"")+' · '+esc(String(r.created||"").slice(0,16))+'</small>'+
+          (r.reply ? '<p style="background:#fafafa;border-radius:10px;padding:8px 10px;font-size:12px;color:#666"><b style="color:#333">商家回复：</b>'+esc(r.reply)+'</p>'
+           : '<textarea id="rp'+i+'" rows="2" placeholder="回复买家评价…（例如：感谢亲的认可，欢迎回购！）"></textarea>'+
+             '<button class="mini-btn red" style="margin-top:8px" onclick="replyReview('+i+')">发送回复</button>')+
+        '</div>').join("");
+    },
+    withdraw(){
+      const week=(statsData && statsData.daily || []).reduce((s,d)=>s+(d.amount||0),0);
+      const list=(mstate.withdraws||[]).slice().reverse();
+      return '<div class="fund" style="margin-top:10px">'+
+        '<div class="t">近 7 日可提现（元）</div><div class="v">¥'+yuan(week)+'</div>'+
+        '<div class="fr"><button class="w" onclick="allOut()">全部提现</button></div>'+
+      '</div>'+
+      '<div class="form-card">'+
+        '<div class="form-row"><label>提现方式</label><select id="wWay"><option>对公账户（尾号 6688）</option><option>法人个人银行卡</option></select></div>'+
+        '<div class="form-row"><label>提现金额</label><input id="wAmt" type="number" placeholder="最低 100 元" /></div>'+
+        '<div class="form-row"><label>手续费</label><span>0.6%（¥0.60/百元）</span></div>'+
+      '</div>'+
+      '<div class="alert">提现申请记录持久化保存，T+1 到账；本演示不涉及真实资金划转。</div>'+
+      '<button class="btn-main" onclick="doWithdraw()">申请提现</button>'+
+      '<div class="o-card"><div class="oh"><b>提现记录</b></div>'+
+        (list.length?list.map(w=>'<div class="oi"><div class="nm" style="flex:1">'+esc(w.way)+'<br/><small style="color:#999">'+esc(w.created)+'</small></div><b>¥'+yuan(w.amount)+'</b></div>').join(""):'<div class="empty-tip">暂无提现记录</div>')+
+      '</div>';
+    },
+    coupon(){
+      const cs=mstate.coupons||[];
+      return cs.map((c,i)=>
+        '<div class="o-card">'+
+          '<div class="oh"><b>'+esc(c.nm)+' · ¥'+c.amt+'</b><span class="st" style="color:'+(c.on?"var(--green)":"#999")+'">'+(c.on?"投放中":"已暂停")+'</span></div>'+
+          '<div class="oi"><div class="nm" style="flex:1">'+esc(c.cond)+'<br/><small style="color:#999">已领取 '+c.got.toLocaleString()+' / 总量 '+c.total.toLocaleString()+'</small></div></div>'+
+          '<div class="of"><button onclick="tgCoupon('+i+')">'+(c.on?"暂停投放":"恢复投放")+'</button><button class="primary" onclick="addCoupon('+i+')">加投 500 张</button></div>'+
+        '</div>').join("")+
+        '<div class="alert">投放状态与数量持久化保存，顾客端「领券中心」实时同步。</div>';
+    },
+    seckill(){
+      const onList=goods.filter(gOn);
+      const list=(mstate.seckills||[]).slice().reverse();
+      return '<div class="form-card">'+
+        '<div class="form-row"><label>场次</label><select id="skSlot"><option>今晚 20:00 场</option><option>明早 10:00 场</option><option>明日 14:00 场</option></select></div>'+
+        '<div class="form-row"><label>报名商品</label><select id="skG">'+onList.map(g=>'<option value="'+g.id+'">'+esc(g.name.slice(0,14))+'（¥'+yuan(g.price)+'）</option>').join("")+'</select></div>'+
+        '<div class="form-row"><label>秒杀价(元)</label><input id="skP" type="number" step="0.01" placeholder="建议原价 5 折" /></div>'+
+        '<div class="form-row"><label>限量(件)</label><input id="skQ" type="number" placeholder="500" /></div>'+
+      '</div>'+
+      '<div class="alert">报名成功后立即同步到顾客端首页「限时秒杀」与「限时秒杀」频道。</div>'+
+      '<button class="btn-main" onclick="joinSeckill()">报名本场秒杀</button>'+
+      '<div class="o-card"><div class="oh"><b>已报名场次</b></div>'+
+        (list.length?list.map(s=>'<div class="oi"><div class="nm" style="flex:1">'+esc(s.name)+' · ¥'+yuan(s.price)+' · 限量 '+s.qty+'<br/><small style="color:#999">'+esc(s.slot)+' · '+esc(s.status)+'</small></div><button onclick="dropSeckill('+s.gid+')">下架</button></div>').join(""):'<div class="empty-tip">暂无报名记录</div>')+
+      '</div>';
+    },
+    group(){
+      const onList=goods.filter(gOn);
+      if(!onList.length) return '<div class="empty-tip">暂无在售商品可开启拼团</div>';
+      return onList.map(g=>{
+        const st=(mstate.groups||[]).find(x=>x.gid===g.id);
+        return '<div class="o-card">'+
+          '<div class="oh"><b>'+esc(g.name.slice(0,12))+'</b><span class="st">'+(st?(st.top?"置顶推荐":"拼团中"):"未开启")+'</span></div>'+
+          '<div class="oi"><div class="nm" style="flex:1">2人团 · 成团价 ¥'+(g.price*0.85/100).toFixed(2)+'<br/><small style="color:#999">'+(st?"已开启，顾客端「我的拼单」可见":"开启后买家可发起拼单")+'</small></div></div>'+
+          '<div class="of"><button class="primary" onclick="setGroup('+g.id+','+(st?0:1)+')">'+(st?"关闭拼团":"开启拼团")+'</button>'+
+            (st?'<button onclick="topGroup('+g.id+')">'+(st.top?"取消置顶":"置顶推荐")+'</button>':'')+'</div>'+
+        '</div>';
+      }).join("")+'<div class="alert">拼团状态持久化保存，顾客端「我的拼单」同步展示。</div>';
+    },
+    msg(){
+      const list=listUserStates().filter(u=>Array.isArray(u.data.chats?.service)&&u.data.chats.service.length).map(u=>({scope:u.scope,user:u.user,key:"service",ms:u.data.chats.service.filter(m=>m&&typeof m.t==="string")})).filter(c=>c.ms.length);
+      return '<div class="o-card"><div class="oh"><b>买家咨询</b><span class="st">'+list.length+' 个会话</span></div></div>'+
+        (list.length?list.map((c,i)=>
+          '<div class="o-card"><div class="oh"><b>'+esc(c.user)+' · '+esc(c.key)+'</b><span style="color:#999;font-size:11px">'+(merchantMessageRole(c.ms[c.ms.length-1])==="merchant"?"已回复":merchantMessageRole(c.ms[c.ms.length-1])==="buyer"?"待回复":"历史记录")+'</span></div>'+
+          '<div class="oi"><div class="nm" style="flex:1">'+(c.ms.slice(-3).map(m=>'<div style="font-size:12px;color:'+(merchantMessageRole(m)==="merchant"?"#999":"#333")+'">'+({merchant:"商家：",buyer:"买家：",demo:"历史演示：",legacy:"历史（发送方未确认）："}[merchantMessageRole(m)])+esc(m.t)+'</div>').join(""))+'</div></div>'+
+          '<div class="of" style="display:flex;gap:6px"><input id="cr'+i+'" placeholder="输入回复内容…" style="flex:1;border:1px solid #eee;border-radius:8px;padding:8px;font-size:12px" /><button class="primary" onclick="sendChatReply(\''+c.scope+'\',\''+c.key+'\','+i+')">发送回复</button></div>'+
+        '</div>').join(""):'<div class="empty-tip">暂无买家咨询</div>');
+    },
+    shopset(){
+      const sh=mstate.shop||DEFAULT_MSTATE.shop;
+      return '<div class="form-card">'+
+        '<div class="form-row"><label>店铺名称</label><input id="shopName" value="'+esc(sh.name)+'" /></div>'+
+        '<div class="form-row"><label>主营类目</label><select id="shopCat">'+["生鲜果蔬","食品零食","日用百货"].map(c=>'<option'+(sh.category===c?" selected":"")+'>'+c+'</option>').join("")+'</select></div>'+
+        '<div class="form-row"><label>发货地址</label><input id="shopAddr" value="'+esc(sh.address)+'" /></div>'+
+        '<div class="form-row"><label>退货地址</label><input id="shopRet" value="'+esc(sh.returnAddress)+'" /></div>'+
+        '<div class="form-row"><label>客服电话</label><input id="shopPhone" value="'+esc(sh.phone)+'" /></div>'+
+        '<div class="form-row"><label>自动确认收货</label><select id="shopAuto">'+["发货后 10 天","发货后 7 天","发货后 15 天"].map(c=>'<option'+(sh.autoConfirm===c?" selected":"")+'>'+c+'</option>').join("")+'</select><span style="font-size:11px;color:#888;margin-left:8px">超时未确认将由系统自动完成</span></div>'+
+      '</div>'+
+      '<div class="alert">设置持久化保存到后端，保存后经营看板与店铺信息同步更新。</div>'+
+      '<button class="btn-main" onclick="saveShop()">保存设置</button>';
+    },
+    bill(){
+      const daily=(statsData && statsData.daily) || [];
+      const week=daily.reduce((s,d)=>s+(d.amount||0),0);
+      const count=daily.reduce((s,d)=>s+(d.count||0),0);
+      const ws=(mstate.withdraws||[]).slice().reverse();
+      return '<div class="kpi" style="margin-top:10px">'+
+        '<div class="kh">近 7 日累计</div>'+
+        '<div class="kgrid">'+
+          '<div class="kcell r"><b>¥'+yuan(week)+'</b><span>销售额</span></div>'+
+          '<div class="kcell"><b>¥'+yuan(Math.round(week*0.006))+'</b><span>平台佣金(0.6%)</span></div>'+
+          '<div class="kcell"><b>'+count+'</b><span>成交笔数</span></div>'+
+          '<div class="kcell"><b>'+orders.filter(o=>o.status==="待发货").length+'</b><span>待发货</span></div>'+
+        '</div>'+
+      '</div>'+
+      (daily.length ? daily.slice().reverse().map(d=>
+        '<div class="o-card">'+
+          '<div class="oh"><b>'+esc(d.day)+'</b><span class="st" style="color:var(--green)">+¥'+yuan(d.amount)+'</span></div>'+
+          '<div class="oi"><div class="nm" style="flex:1">'+dayLabel(d.day)+' 成交 '+d.count+' 单<br/><small style="color:#999">仅统计已完成订单</small></div></div>'+
+        '</div>').join("") : '<div class="empty-tip">暂无结算记录</div>')+
+      (ws.length?'<div class="o-card"><div class="oh"><b>提现记录</b></div>'+ws.map(w=>'<div class="oi"><div class="nm" style="flex:1">'+esc(w.way)+' · '+esc(w.created)+'</div><b style="color:var(--red)">-¥'+yuan(w.amount)+'</b></div>').join("")+'</div>':'');
+    },
+    orderdetail(id){
+      const o=orders.find(x=>x.id===Number(id));
+      if(!o) return '<div class="empty-tip">订单不存在</div>';
+      const steps=[["订单已提交","演示订单登记，未发生真实付款",o.created||"时间未记录"]];
+      if(o.status==="已取消")steps.push(["订单已取消","演示库存已回补","时间未记录"]);
+      else if(o.status==="配送中"||o.status==="已完成"){
+        steps.push(["商家已发货","后台已标记发货，未接入快递轨迹",o.shipped_at||"时间未记录"]);
+        if(o.status==="已完成")steps.push(["订单已完成","不代表真实快递签收","时间未记录"]);
+      }
+      return '<div class="form-card">'+
+        '<div class="stat-line"><span>订单号</span><b>'+o.id+'</b></div>'+
+        '<div class="stat-line"><span>状态</span><b>'+esc(o.status)+'</b></div>'+
+        '<div class="stat-line"><span>收件人</span><b>'+esc(o.recipient)+' '+esc(o.phone)+'</b></div>'+
+        '<div class="stat-line"><span>收货地址</span><b style="flex:1;margin-left:16px;text-align:right;font-size:12px;white-space:normal">'+esc(o.address)+'</b></div>'+
+        '<div class="stat-line"><span>订单金额</span><b style="color:var(--red)">¥'+yuan(o.total)+'</b></div>'+
+      '</div>'+
+      '<div class="o-card"><div class="oh"><b>商品明细</b></div>'+
+        (o.items||[]).map(it=>'<div class="oi"><div class="nm" style="flex:1">'+esc(it.name)+' · '+it.qty+' 件'+'</div><b>¥'+yuan(it.price*it.qty)+'</b></div>').join("")+
+      '</div>'+
+      '<div class="o-card"><div class="oh"><b>订单状态</b><span class="st">未接入物流</span></div>'+
+        steps.map(st=>'<div class="oi"><div class="nm" style="flex:1"><b>'+st[0]+'</b><br/><small style="color:#999">'+esc(st[1])+' · '+esc(st[2])+'</small></div></div>').join("")+
+      '</div>';
+    },
+    notice(){
+      const shipN=orders.filter(o=>o.status==="待发货").length;
+      const revN=reviews.filter(r=>!r.replied).length;
+      const us=listUserStates();
+      const urges=us.flatMap(u=>Object.entries(u.data.urges||{}).map(([oid,ts])=>({user:u.user,scope:u.scope,oid,ts})));
+      const afs=us.flatMap(u=>(u.data.aftersales||[]).map(a=>({...a,user:u.user,scope:u.scope})));
+      return '<div class="kpi" style="margin-top:10px"><div class="kh">待办提醒</div><div class="kgrid">'+
+        '<div class="kcell r"><b>'+shipN+'</b><span>待发货</span></div>'+
+        '<div class="kcell"><b>'+revN+'</b><span>待回复评价</span></div>'+
+        '<div class="kcell"><b>'+urges.length+'</b><span>催发货</span></div>'+
+        '<div class="kcell"><b>'+afs.filter(a=>a.status==="处理中").length+'</b><span>售后处理中</span></div>'+
+      '</div></div>'+
+      '<div class="o-card"><div class="oh"><b>顾客催发货</b></div>'+
+        (urges.length?urges.map(x=>'<div class="oi"><div class="nm" style="flex:1">'+esc(x.user)+' 催发订单 '+esc(x.oid)+'</div><button onclick="clearUrge(\''+x.scope+'\','+x.oid+')">已加急</button></div>').join(""):'<div class="empty-tip">暂无催发货提醒</div>')+
+      '</div>'+
+      '<div class="o-card"><div class="oh"><b>售后申请</b></div>'+
+        (afs.length?afs.map(a=>'<div class="oi"><div class="nm" style="flex:1">'+esc(a.user)+' · '+esc(a.name)+' '+esc(a.type)+'<br/><small style="color:#999">'+esc(a.reason)+' · '+esc(a.status)+'</small></div>'+
+          (a.status==="处理中"?'<button data-scope="'+esc(a.scope)+'" data-kind="'+(a.id?'id':'legacy')+'" data-value="'+esc(a.id||a.created)+'" onclick="handleAftersale(this.dataset.scope,this.dataset.kind,this.dataset.value)">标记完成（演示）</button>':'')+'</div>').join(""):'<div class="empty-tip">暂无售后申请</div>')+
+      '</div>';
+    }
+  };
+
+  /* 改价：写回后端 save（带 version 乐观锁） */
+  async function savePrice(id){
+    const g=goods.find(x=>x.id===Number(id));
+    if(!g){toast("商品不存在");return}
+    const np=document.getElementById("np").value, ns=document.getElementById("ns").value;
+    const patch={};
+    if(np){ const p=Math.round(parseFloat(np)*100); if(!p||p<=0){toast("请输入正确的价格");return} patch.price=p; }
+    if(ns!==""&&ns!==undefined){ const s=parseInt(ns,10); if(isNaN(s)||s<0){toast("请输入正确的库存");return} patch.stock=s; }
+    if(!Object.keys(patch).length){toast("请填写新价格或库存");return}
+    const revision=subRevision;
+    return runAction("product:"+g.id,async()=>{
+    try{
+      await mapi("save", productPayload(g, patch));
+      const note=await refreshAfterWrite();
+      if(subRevision===revision)closeSubView();
+      toast("已保存：" + (patch.price?"¥"+yuan(patch.price):g.name) + (patch.stock!==undefined?" · 库存 "+patch.stock:"")+note);
+    }catch(e){ toast(e.message); }
+    });
+  }
+
+  /* 商家上传商品图：JPEG <= 2MB，后端 photo 表保存，返回 /photo/{id} 可用的图片号 */
+  async function uploadGoodPhoto(ev){
+    const f=ev.target.files && ev.target.files[0];
+    if(!f) return;
+    const tip=document.getElementById("gupTip");
+    if(f.type!=="image/jpeg" || f.size<=100 || f.size>2097152){
+      toast("商品图仅支持 JPEG 且不超过 2MB"); ev.target.value=""; return;
+    }
+    const revision=subRevision;
+    return runAction("upload",async()=>{
+    try{
+    const b64=await new Promise((resolve,reject)=>{
+      const r=new FileReader();
+      r.onload=()=>resolve(String(r.result||"").split(",")[1]||"");
+      r.onerror=reject; r.readAsDataURL(f);
+    });
+      const r=await mapi("upload",{upload:b64});
+      const id=Number(r.image);
+      imgMap[String(id)]="/photo/"+id;
+      const sel=document.getElementById("gimg");
+      if(sel&&subRevision===revision){
+        const op=document.createElement("option");
+        op.value=String(id); op.textContent="已上传商品图 "+id;
+        sel.appendChild(op); sel.value=String(id);
+      }
+      if(tip) tip.textContent="上传成功";
+      toast("商品图已上传，可直接提交上架");
+    }catch(e){
+      if(tip) tip.textContent="";
+      toast(e.message);
+    }
+    ev.target.value="";
+    });
+  }
+
+  /* 新增商品：写回后端 save */
+  async function addGood(){
+    const nm=document.getElementById("gnm").value.trim();
+    const pr=parseFloat(document.getElementById("gpr").value);
+    const st=parseInt(document.getElementById("gst").value,10);
+    const cat=document.getElementById("gcat").value;
+    const org=document.getElementById("gorg").value.trim();
+    const unit=document.getElementById("gunit").value.trim();
+    const img=parseInt(document.getElementById("gimg").value,10);
+    const desc=document.getElementById("gdesc").value.trim();
+    if(!nm){toast("请填写商品名称");return}
+    if(!pr||pr<=0){toast("请填写正确的售价");return}
+    if(isNaN(st)||st<0){toast("请填写正确的库存");return}
+    if(merchantActions.busy("upload")){toast("商品图正在上传，请稍候");return}
+    const revision=subRevision;
+    return runAction("addgood",async()=>{
+    try{
+      await mapi("save", {
+        name: nm, category: cat, origin: org || "云南 · 昆明", unit: unit || "500g / 份",
+        price: Math.round(pr * 100), stock: st, image: img,
+        description: desc || "产地直发 · 新鲜采摘", active: 1
+      });
+      const note=await refreshAfterWrite();
+      if(subRevision===revision){closeSubView();goTab("goods");}
+      toast("商品「" + nm.slice(0,8) + "…」已提交并上架"+note);
+    }catch(e){ toast(e.message); }
+    });
+  }
+
+  /* 回复评价：写回后端 reply（需 oid + pid） */
+  async function replyReview(i){
+    const r = reviews[i];
+    if(!r){toast("评价不存在");return}
+    const v=document.getElementById("rp"+i).value.trim();
+    if(!v){toast("请输入回复内容");return}
+    return runAction("review:"+r.oid+":"+r.pid,async()=>{
+    try{
+      await mapi("reply", { oid: r.oid, pid: r.pid, reply: v });
+      const note=await refreshAfterWrite();
+      if(curView==="reviews")openSubView("reviews");
+      toast("回复已发布，买家将收到通知"+note);
+    }catch(e){ toast(e.message); }
+    });
+  }
+  async function tgCoupon(i){
+    return runAction("coupon-toggle:"+i,async()=>{
+      let on;
+      await saveMState(base=>({coupons:(base.coupons||[]).map((c,k)=>k===i?{...c,on:(on=!c.on)}:c)}));
+      toast(on?"优惠券已恢复投放，顾客端已同步":"优惠券已暂停投放");
+      if(curView==="coupon")openSubView("coupon");
+    },"merchant-state");
+  }
+  async function addCoupon(i){
+    return runAction("coupon-add:"+i,async()=>{
+      let name;
+      await saveMState(base=>({coupons:(base.coupons||[]).map((c,k)=>{if(k!==i)return c;name=c.nm;return {...c,got:c.got+500,total:c.total+500}})}));
+      toast("已加投 500 张「"+name+"」，顾客端已同步");
+      if(curView==="coupon")openSubView("coupon");
+    },"merchant-state");
+  }
+  function allOut(){
+    const week=(statsData && statsData.daily || []).reduce((s,d)=>s+(d.amount||0),0);
+    document.getElementById("wAmt").value=(week/100).toFixed(2);
+  }
+  async function doWithdraw(){
+    const v=parseFloat(document.getElementById("wAmt").value);
+    if(!v||v<100){toast("最低提现 100 元");return}
+    const way=(document.getElementById("wWay")||{}).value||"对公账户（尾号 6688）";
+    const item={amount:Math.round(v*100),way,created:new Date().toISOString().slice(0,16).replace("T"," ")};
+    return runAction("withdraw",async()=>{
+      await saveMState(base=>({withdraws:[...(base.withdraws||[]),item]}));
+      toast("提现申请已提交：¥"+v.toFixed(2)+"，T+1 到账");
+      if(curView==="withdraw")openSubView("withdraw");
+    },"merchant-state");
+  }
+  async function joinSeckill(){
+    const gid=parseInt(document.getElementById("skG").value,10);
+    const g=goods.find(x=>x.id===gid);
+    if(!g){toast("请选择报名商品");return}
+    const p=parseFloat(document.getElementById("skP").value);
+    const q=parseInt(document.getElementById("skQ").value,10);
+    if(!p||p<=0||p>=g.price/100){toast("秒杀价须大于 0 且低于原价");return}
+    if(isNaN(q)||q<=0){toast("请输入正确的限量件数");return}
+    const slot=(document.getElementById("skSlot")||{}).value||"今晚 20:00 场";
+    const item={gid,name:g.name,price:Math.round(p*100),qty:q,slot,status:"已报名",created:new Date().toISOString().slice(0,10)};
+    return runAction("seckill:"+gid,async()=>{
+      await saveMState(base=>({seckills:[...(base.seckills||[]).filter(x=>x.gid!==gid),item]}));
+      toast("已报名秒杀，顾客端首页秒杀专区已同步");
+      if(curView==="seckill")openSubView("seckill");
+    },"merchant-state");
+  }
+  async function dropSeckill(gid){
+    return runAction("seckill:"+gid,async()=>{
+      await saveMState(base=>({seckills:(base.seckills||[]).filter(x=>x.gid!==gid)}));
+      toast("秒杀活动已下架");if(curView==="seckill")openSubView("seckill");
+    },"merchant-state");
+  }
+  async function setGroup(gid,on){
+    return runAction("group-toggle:"+gid,async()=>{
+      await saveMState(base=>({groups:[...(base.groups||[]).filter(x=>x.gid!==gid),...(on?[{gid,on:1,top:0}]:[])]}));
+      toast(on?"已开启 2 人拼团，顾客端同步可见":"已关闭拼团");if(curView==="group")openSubView("group");
+    },"merchant-state");
+  }
+  async function topGroup(gid){
+    return runAction("group-top:"+gid,async()=>{
+      let top;
+      await saveMState(base=>({groups:(base.groups||[]).map(x=>x.gid===gid?{...x,top:(top=x.top?0:1)}:x)}));
+      toast(top?"已置顶推荐":"已取消置顶");if(curView==="group")openSubView("group");
+    },"merchant-state");
+  }
+  async function sendChatReply(scope,key,i){
+    if(key!=="service"){toast("演示会话不发送回复");return;}
+    const v=(document.getElementById("cr"+i)?.value||"").trim();
+    if(!v){toast("请输入回复内容");return}
+    const draftKey=merchantApi.token()+":"+scope;
+    return runAction("chat:"+scope+":"+key,async()=>{
+      const previous=merchantChatDrafts.get(draftKey);
+      const item=previous?.t===v?previous:{id:"merchant-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2),role:"merchant",me:false,t:v,ts:Date.now()};
+      merchantChatDrafts.set(draftKey,item);
+      await replyUserState(scope,base=>{
+        const msgs=Array.isArray(base.chats?.service)?base.chats.service:[];
+        return {chats:{...(base.chats||{}),service:msgs.some(m=>m?.id===item.id)?msgs:[...msgs,item]}};
+      });
+      if(merchantChatDrafts.get(draftKey)===item)merchantChatDrafts.delete(draftKey);
+      toast("回复已保存，买家端可见");if(curView==="msg")openSubView("msg");
+    },"user-state:"+scope);
+  }
+  async function clearUrge(scope,oid){
+    return runAction("urge:"+scope+":"+oid,async()=>{
+      await replyUserState(scope,base=>{const urges={...(base.urges||{})};delete urges[String(oid)];return {urges}});
+      toast("已标记加急处理");if(curView==="notice")openSubView("notice");
+    },"user-state:"+scope);
+  }
+  async function handleAftersale(scope,kind,value){
+    if((kind!=="id"&&kind!=="legacy")||!value){toast("售后编号无效");return;}
+    return runAction("aftersale:"+scope+":"+kind+":"+value,async()=>{
+      await replyUserState(scope,base=>{
+        const list=Array.isArray(base.aftersales)?base.aftersales:[];
+        const match=a=>a&&(kind==="id"?String(a.id)===value:!a.id&&String(a.created)===value);
+        const found=list.filter(match);
+        if(found.length!==1)throw Error("售后记录不存在或旧编号重复，不能批量误处理");
+        if(found[0].status!=="处理中")throw Error("该售后记录已处理，请刷新");
+        return {aftersales:list.map(a=>match(a)?{...a,status:"已完成"}:a)};
+      });
+      toast("演示售后已标记完成，未发生真实退款");if(curView==="notice")openSubView("notice");
+    },"user-state:"+scope);
+  }
+  async function saveShop(){
+    const shop={
+      name:document.getElementById("shopName").value.trim()||DEFAULT_MSTATE.shop.name,
+      category:document.getElementById("shopCat").value,
+      address:document.getElementById("shopAddr").value.trim(),
+      returnAddress:document.getElementById("shopRet").value.trim(),
+      phone:document.getElementById("shopPhone").value.trim(),
+      autoConfirm:document.getElementById("shopAuto").value
+    };
+    return runAction("shop",async()=>{
+      await saveMState(()=>({shop}));renderDash();
+      toast("店铺设置已保存");if(curView==="shopset")openSubView("shopset");
+    },"merchant-state");
+  }
+
+  /* ================= 初始化 ================= */
+  lucide.createIcons();
+  window._refreshIcons=()=>lucide.createIcons();
+  renderGoods();renderOrders();renderDash();
+  /* 已有商家会话则直接加载真实数据，否则停在登录层 */
+  if(localStorage.getItem(ADM_TOKEN_KEY)){
+    loadAll().then(hideLogin).catch(()=>showLogin());
+  }else{
+    showLogin();
+  }
+</script>
+</body>
+</html>

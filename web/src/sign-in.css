@@ -1,0 +1,54 @@
+/* 现金奖励用统一辅助绿；保留禾集的字体、圆角、图标与间距语言。 */
+.sign-mask{position:fixed;inset:0;z-index:130;background:rgba(8,12,9,.76);display:flex;align-items:center;justify-content:center;padding:58px 22px 22px;overscroll-behavior:contain}
+.sign-dialog{width:min(100%,410px);position:relative;max-height:calc(100dvh - 80px)}
+.sign-close{position:absolute;right:2px;top:-45px;width:34px;height:34px;border:1.5px solid #fcfbf7;border-radius:50%;background:transparent;color:#fcfbf7;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sign-rewards{position:relative;overflow:auto;max-height:calc(100dvh - 80px);padding:28px 18px 20px;border-radius:var(--r);background:#0cb95b;color:#fcfbf7;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.sign-watermark{position:absolute;right:-18px;top:-12px;opacity:.08;pointer-events:none}
+.sign-eyebrow{position:relative;font-size:18px;font-weight:700;letter-spacing:.04em}
+.sign-rewards h2{position:relative;font-size:clamp(23px,6vw,32px);line-height:1.3;letter-spacing:0;margin:10px 0 0;white-space:nowrap;font-weight:700}
+.sign-rewards h2 span{color:#fff3a0}
+.sign-status{font-size:11px;opacity:.85;margin:12px 0 24px}
+.sign-reward-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:17px 8px}
+.sign-slot{grid-column:span 2;text-align:center;min-width:0}
+.sign-slot:nth-child(6),.sign-slot:nth-child(7){grid-column:span 3}
+.sign-slot.range{grid-column:span 4}
+.sign-slot-box{position:relative;min-height:70px;padding:12px 1px 9px;background:rgba(0,100,43,.22);border-radius:var(--r-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px}
+.sign-slot-box b{font-family:var(--serif-num);font-size:clamp(20px,5.7vw,28px);line-height:1.3;white-space:nowrap;letter-spacing:-.04em}
+.sign-slot-box b small{font-family:var(--serif);font-size:11px;font-weight:400;letter-spacing:0}
+.sign-slot p{font-size:12px;margin-top:5px;white-space:nowrap}
+.sign-slot.active .sign-slot-box{background:#fcfbf7;color:#171f18}
+.sign-slot.earned .sign-slot-box{background:rgba(0,100,43,.38)}
+.sign-slot.earned svg{position:absolute;right:2px;bottom:3px;opacity:.7}
+.sign-badge{position:absolute;right:0;top:-10px;font-size:10px;line-height:1.6;border-radius:5px 5px 5px 0;background:#fff3a0;color:#287344;padding:0 3px;white-space:nowrap;font-weight:700}
+.sign-claim{position:relative;width:100%;border:0;border-radius:var(--r-sm);background:#fffedc;color:#159347;font-weight:700;font-size:20px;min-height:54px;padding:12px 2px;margin-top:23px;cursor:pointer}
+.sign-claim i{position:absolute;right:-5px;top:-7px;width:20px;height:20px;border-radius:50%;font-size:12px;line-height:20px;background:var(--accent);color:#fcfbf7;font-style:normal}
+.sign-claim:disabled{opacity:.75;cursor:default}
+.sign-rule{text-align:center;font-size:14px;margin-top:14px}
+.sign-disclaimer{text-align:center;font-size:9px;margin-top:8px;opacity:.72}
+.sign-page{max-width:440px;margin:18px auto;max-height:none;box-shadow:none}
+.sign-page .sign-close{display:none}
+.sign-close:focus-visible,.sign-claim:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.phone.reference-layout #page-video{height:100dvh;background:#141413}
+.phone.reference-layout .vp-head{height:56px;gap:16px;background:#141413;padding:0 96px 0 48px}
+.phone.reference-layout .vp-head>span{font-size:14px;letter-spacing:0}
+.video-back,.video-search{position:absolute;border:0;background:none;color:#fcfbf7;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.video-back{left:8px}.video-search{right:8px}.video-search.video-seeds{right:50px}
+.phone.reference-layout .vp-head .vcount{top:calc(100dvh - 106px);right:16px;opacity:.55;font-size:10px;z-index:2;pointer-events:none}
+.phone.reference-layout .vfeed{height:calc(100dvh - 124px - env(safe-area-inset-bottom));background:#141413}
+.phone.reference-layout .vinfo{bottom:86px;left:12px;max-width:calc(100% - 86px)}
+.phone.reference-layout .vside{bottom:144px;right:14px;gap:18px}
+.phone.reference-layout .vcart{left:12px;right:auto;bottom:30px;border-radius:var(--r-sm);font-size:12px}
+.phone.reference-layout .vdisc{display:none}
+.video-sign-entry{position:absolute;right:12px;top:76px;z-index:25;border:1px solid rgba(252,251,247,.25);background:rgba(20,20,19,.65);color:#fffedc;border-radius:var(--r);padding:8px 11px;display:flex;align-items:center;gap:7px;cursor:pointer;font-size:11px}
+.video-sign-entry svg{color:#b3ebbc}.video-sign-entry span{display:flex;flex-direction:column;align-items:flex-start}.video-sign-entry small{font-size:10px;opacity:.75}
+.phone.reference-layout .tabbar.video-nav{background:#141413;border-color:#333;color:#fcfbf7}
+.phone.reference-layout .tabbar.video-nav button{color:#a8a69c}
+.phone.reference-layout .tabbar.video-nav button.on{color:#fcfbf7}
+.phone.reference-layout .tabbar.video-nav button.center{color:var(--accent)}
+@media(max-width:359px){.sign-mask{padding-left:16px;padding-right:16px}.sign-rewards{padding:22px 14px 16px}.sign-reward-grid{gap:14px 6px}.sign-slot-box{font-size:11px;min-height:63px}.sign-status{margin-bottom:20px}.sign-rewards h2{font-size:23px}.sign-eyebrow{font-size:16px}.sign-claim{font-size:18px;min-height:48px}.sign-page{margin:14px 10px}.phone.reference-layout .vp-head{gap:16px}}
+@media(max-height:650px){.sign-rewards{padding-top:18px;padding-bottom:12px}.sign-status{margin:8px 0 18px}.sign-slot-box{min-height:56px}.sign-claim{margin-top:16px;min-height:44px}.sign-rule{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.phone.reference-layout .vscene,.phone.reference-layout .vprog i{animation:none}}
+
+/* 第一排五格较窄，金额保持内联但不越过卡片边缘。 */
+.sign-slot:nth-child(-n+5) .sign-slot-box b{font-size:clamp(17px,5vw,24px)}
+.sign-slot:nth-child(-n+5) .sign-slot-box b small{font-size:10px}

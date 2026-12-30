@@ -1,0 +1,11 @@
+# 本地 SDK 与构建缓存：全部留在项目文件夹内，不入库
+.sdk/
+.gradle-home/
+heji-android/.gradle/
+heji-android/build/
+heji-android/app/build/
+heji-android/local.properties
+# 由构建任务从 web/dist 同步生成的静态资源（40MB，避免重复入库）
+heji-android/app/src/main/assets/www/
+# 构建产物 APK 本地保留测试，不入库
+heji-android/app/build/outputs/

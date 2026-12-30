@@ -1,0 +1,27 @@
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+*.log
+
+# Rust 编译产物
+server-rs/target/
+
+# Node 依赖与前端构建产物（运行前执行 npm install && npm run build）
+web/node_modules/
+web/dist/
+
+# Android SDK、Gradle 缓存与构建产物
+android-app/.sdk/
+android-app/.gradle-home/
+android-app/heji-android/.gradle/
+android-app/heji-android/build/
+android-app/heji-android/app/build/
+android-app/heji-android/local.properties
+android-app/heji-android/app/src/main/assets/www/
+*.apk
+
+# 本地 SQLite 运行数据（后端首次启动时自动建表并写入演示数据）
+data/*.db
+data/*.db-shm
+data/*.db-wal

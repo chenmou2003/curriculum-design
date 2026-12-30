@@ -1,0 +1,15 @@
+/* Knowledge short films: preserve swipe, bottom product/actions and source. */
+.knowledge-video-card{background:#101916}
+.knowledge-video-card .vscene.knowledge-scene{inset:12% 52px 29% 8px;filter:none;animation:none;z-index:2;transform:none;display:grid;place-items:center}
+.knowledge-video-card .vinfo,.knowledge-video-card .vside,.knowledge-video-card .vcart{z-index:3}
+.knowledge-video-card .vdisc{display:none}
+.knowledge-player{width:100%;height:100%;min-height:0;display:flex;flex-direction:column;gap:4px;background:#101916;overflow:hidden}
+.knowledge-canvas{display:block;width:100%;height:auto;min-height:0;flex:1;object-fit:contain}
+.knowledge-placeholder{display:flex;justify-content:center;align-items:center;gap:16px;text-align:center;flex-direction:column;min-height:0;flex:1;color:#f3e6be;padding:15px;background:linear-gradient(150deg,#12271c,#10191b)}
+.knowledge-placeholder strong{font-size:25px;line-height:1.4}
+.knowledge-placeholder small,.knowledge-placeholder span{font-size:12px;opacity:.8}
+.knowledge-controls{display:flex;align-items:center;justify-content:space-between;gap:4px;flex:none;color:#f3e6be;padding:3px 0;background:#14241d;font-size:10px;z-index:2}
+.knowledge-controls button{border:1px solid #5a7961;border-radius:6px;padding:7px 5px;background:#173326;color:#f8ebbf;font:inherit;white-space:nowrap;min-height:32px}
+.knowledge-controls input{touch-action:none;flex:1;min-width:12px;max-width:100%;accent-color:#cbaa64}
+.knowledge-controls span{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-height:620px){.knowledge-video-card .vscene.knowledge-scene{inset:10% 45px 31% 6px}.knowledge-controls button{padding:4px;min-height:25px}.knowledge-controls{font-size:9px}}

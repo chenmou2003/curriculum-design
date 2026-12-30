@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {animations} from '../src/animationCatalog.js';
+
+test('#98 three original-time background arches only; drawing restores context on faults and falls back',()=>{
+  const oldCalls=[];
+  const priorDraw=(...args)=>{oldCalls.push(args);return 'legacy'};
+  const oldOK=()=>true;
+  const sandbox={Heji:{bgSceneDraw:{draw:priorDraw,isOk:oldOK}}};
+  vm.runInNewContext(fs.readFileSync(new URL('../public/animations/c/src/draw/shot98-arches.js',import.meta.url),'utf8'),sandbox);
+  const H=sandbox.Heji,stage=H.shot98ArchesStage;
+  assert.equal(H.bgSceneDraw.isOk,oldOK);
+  assert.ok(animations.mv.scripts.indexOf('src/draw/bgscene.js')<animations.mv.scripts.indexOf('src/draw/shot98-arches.js'));
+  assert.ok(animations.mv.scripts.indexOf('src/draw/shot98-arches.js')<animations.mv.scripts.indexOf('src/core/renderer.js'));
+  assert.deepEqual(Array.from(stage.sample(145.313).arches,a=>a[2]),[239,594,808]);
+  assert.ok(stage.sample(144.979).arches[2][0]>840);
+  assert.ok(stage.sample(145.646).arches[2][1]<840);
+  assert.ok(stage.sample(145.2).arches[2][0]<842&&stage.sample(145.2).arches[2][0]>773);
+  const draw=H.bgSceneDraw.draw;
+  assert.equal(draw({}, {n:97},145.313),'legacy');
+  assert.equal(draw({}, {n:98},144.945),'legacy');
+  assert.equal(draw({}, {n:98},145.713),'legacy');
+  assert.equal(draw({}, {n:98},NaN),'legacy');
+  H.shot98ArchesOff=true;
+  assert.equal(draw({}, {n:98},145.313),'legacy');
+  H.shot98ArchesOff=false;
+  let depth=0;
+  assert.equal(draw({save(){depth++},restore(){depth--},scale(){throw Error('canvas fault')}},{n:98},145.313),'legacy');
+  assert.equal(depth,0);
+  assert.match(stage.status().fault,/canvas fault/);
+  assert.equal(draw({}, {n:98},145.646),'legacy');
+  assert.equal(oldCalls.length,7);
+  stage.restore();assert.equal(H.bgSceneDraw.draw,priorDraw);
+});

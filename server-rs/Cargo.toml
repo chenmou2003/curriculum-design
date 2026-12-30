@@ -1,0 +1,26 @@
+[package]
+name = "heji-server"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+axum = "0.7"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.31", features = ["bundled"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+sha2 = "0.10"
+pbkdf2 = { version = "0.12", features = ["simple"] }
+rand = "0.8"
+base64 = "0.22"
+tower-http = { version = "0.5", features = ["cors", "fs"] }
+
+# 云原生预览是「点开就跑」的冷启动场景：关闭 LTO、降低优化等级、
+# 放开 codegen-units，可把依赖编译时间压到原来的 1/3 左右，
+# 同时保留 release 语义（PBKDF2 600k 轮仍是毫秒级，不影响演示）。
+[profile.release]
+opt-level = 1
+strip = true
+lto = false
+codegen-units = 16
